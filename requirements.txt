@@ -1,1 +1,3 @@
 ultralytics==8.4.233
+streamlit>=1.40,<2
+Pillow>=10,<13

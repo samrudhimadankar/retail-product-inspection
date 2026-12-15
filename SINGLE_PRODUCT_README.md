@@ -1,25 +1,28 @@
-# Single product identification
+# Single-product retail identification
 
-Run the retail YOLO segmentation model on a photo containing one product. The script outputs the strongest candidate and saves an annotated photo. Categories are the original GoodsAD folder labels. A detector score is not a guarantee of correct identification or a defect decision.
+The dashboard identifies the strongest product candidate and displays its YOLO segmentation. Use a photo of one visible product. Predictions use the six original PKU-GoodsAD category labels.
 
-## Folder layout
+## Files
 
-    identify.py
-    requirements.txt
-    weights/best.pt           # supply the trained retail checkpoint locally
-    results/                  # created by inference
-    dataset/                  # optional research data, not needed for inference
+    dashboard.py      Streamlit interface
+    identify.py       Command-line interface
+    segmentation.py   Shared YOLO inference
+    requirements.txt  Python dependencies
+    weights/best.pt   Local trained retail checkpoint
+    results/          Created by the command-line tool
 
-## Setup and run
+## Install and launch
 
-From this directory in PowerShell:
+Run from the repository root in PowerShell with Python 3.11–3.13:
 
-    py -m venv .venv
-    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-    .\.venv\Scripts\python.exe identify.py "C:\path\to\photo.jpg"
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run dashboard.py
+```
 
-Use the trained retail checkpoint from the project, not the generic pretrained YOLO weights. Model weights are supplied separately. Use --weights to point at an existing local checkpoint.
+Open http://localhost:8501. Supply the project's trained YOLO11n-seg checkpoint at `weights/best.pt`, or set `RETAIL_MODEL_WEIGHTS` to its local path before launch. The checkpoint is distributed separately and the generic pretrained weights use a different category set.
 
 ## Dataset
 
-[PKU-GoodsAD official download and dataset information](https://github.com/jianzhang96/GoodsAD#download)
+[PKU-GoodsAD official download](https://github.com/jianzhang96/GoodsAD#download). The dataset is optional for inference. The dashboard reports a category and detector score. Defect assessment is outside this app's scope.
