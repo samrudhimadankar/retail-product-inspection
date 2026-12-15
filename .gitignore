@@ -1,0 +1,8 @@
+/dataset/
+/weights/
+/results/
+/.venv/
+__pycache__/
+*.pt
+*.pth
+.env
