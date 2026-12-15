@@ -1,0 +1,76 @@
+{
+  "schema_version": "dataset-v2-severity-criteria-1",
+  "severity": {
+    "0": "Normal or commercially acceptable. No meaningful functional or structural concern.",
+    "1": "Minor cosmetic imperfection that does not affect opening, closure, containment, protection, handling, shelf presentation, or legibility required for sale.",
+    "2": "Moderate or ambiguous issue. Human review is required because function, integrity, or commercial acceptability is uncertain.",
+    "3": "Major defect that compromises function, package integrity, safety or saleability."
+  },
+  "global_escalation_rules": [
+    "Confirmed leakage, puncture through a product wall, failed or damaged tamper-evident seal, compromised closure, and a failed structural seam are Level 3 regardless of visible area.",
+    "A possible breach, ambiguous seal condition, or uncertain opening state is Level 2 until a human confirms it.",
+    "Bulging or swelling of a can or container is Level 3 because pressure or contents integrity may be compromised.",
+    "Do not assign Level 3 from an anomaly mask, model score, or scratch alone. Judge the visible physical condition against these criteria.",
+    "If the relevant closure, seam, or defect region is hidden or too blurry to assess, use Level 2."
+  ],
+  "categories": {
+    "cigarette_box": {
+      "product_scope": "Rigid cigarette cartons and packs, including their flaps and any visible tamper seal.",
+      "defect_rules": {
+        "opened": "Level 3 when the carton is materially open, contents are exposed, or a tamper seal is broken. Level 2 for an uncertain flap or seal. A neat, intended retail display feature is not a defect when the pack remains closed and intact.",
+        "deformation": "Level 3 for crushing, a collapsed pack, or deformation that damages contents or prevents normal opening/closure. Level 2 when extent or function is unclear. Small shallow handling marks are Level 1.",
+        "surface_damage": "Level 1 for faint scratches, scuffs, or print wear that leaves the pack intact and saleable. Level 2 for prominent damage, broad abrasion, or illegible required information. Level 3 only when damage opens the pack or compromises its seal or structure.",
+        "broken": "Level 3 for a tear or break that exposes contents or compromises the carton; otherwise Level 2 if severity is unclear."
+      }
+    },
+    "drink_bottle": {
+      "product_scope": "Bottled beverages, cap, tamper ring, neck, and bottle body.",
+      "defect_rules": {
+        "cap_open": "Level 3 when the closure is open or absent and the bottle is represented as sealed retail product, or a tamper ring/seal is broken. Level 2 if viewing angle makes closure state uncertain.",
+        "cap_half_open": "Level 3 when visibly cross-threaded, unsealed, or unable to retain liquid. Level 2 for ambiguous partial rotation. Level 1 only for a harmless cap scuff with verified intact closure.",
+        "opened": "Level 3 for a breached closure or tamper seal. Level 2 if the evidence is ambiguous.",
+        "leakage": "Level 3 for visible leakage or a compromised bottle wall/closure.",
+        "deformation": "Level 3 for a body or neck deformation that affects standing, handling, flow, or containment. Level 2 for uncertain structural impact. Minor shallow marks are Level 1.",
+        "surface_damage": "Level 1 for superficial scratches, scuffs, or label blemishes with intact bottle and closure. Level 2 for prominent damage or unreadable required labeling. Level 3 for a crack, puncture, or leak."
+      }
+    },
+    "drink_can": {
+      "product_scope": "Sealed beverage cans, including body, ends, seams, and pull tab.",
+      "defect_rules": {
+        "deformation": "Level 3 for bulging, puncture, sharp collapse, a damaged end, or a dent at/near a seam or rim that may compromise the seal. Level 2 for a substantial body dent whose effect is uncertain. A small shallow dent away from seams with no sharp crease may be Level 1 after human confirmation.",
+        "surface_damage": "Level 1 for superficial scuffs or scratches with intact coating and no exposed substrate. Level 2 for broad coating loss or uncertain wall damage. Level 3 for puncture, leakage, corrosion through the wall, or seam damage.",
+        "leakage": "Level 3 for any confirmed leak.",
+        "broken": "Level 3 for a split seam, puncture, or damaged end; Level 2 when condition cannot be determined.",
+        "straw_missing": "Level 2 when the expected attached straw is missing or unusable and this affects commercial completeness. Level 1 only if the product specification does not require an attached straw."
+      }
+    },
+    "food_bottle": {
+      "product_scope": "Food containers and bottles, including cap, tamper band, neck, and body.",
+      "defect_rules": {
+        "opened": "Level 3 for an open closure, broken tamper band, failed seal, or exposed contents. Level 2 for uncertain closure condition.",
+        "leakage": "Level 3 for confirmed leakage or a compromised closure.",
+        "deformation": "Level 3 when the body or neck affects closure, standing, dispensing, or containment. Level 2 if functional effect is uncertain. Minor shallow scuffs are Level 1.",
+        "surface_damage": "Level 1 for superficial marks on intact packaging. Level 2 for prominent damage or unreadable required labeling. Level 3 for cracks, punctures, or leakage.",
+        "broken": "Level 3 for a broken neck, body, or closure that compromises containment."
+      }
+    },
+    "food_box": {
+      "product_scope": "Food cartons and boxes, including flaps, seams, liners, and tamper evidence.",
+      "defect_rules": {
+        "opened": "Level 3 for an open flap that compromises closure, a broken tamper feature, exposed food, or a failed seam. Level 2 when closure/seal status is unclear. A designed, intact dispensing flap is acceptable when closed as intended.",
+        "deformation": "Level 3 for crushing, collapse, or deformation that breaks a seam, exposes product, or prevents normal storage/use. Level 2 for ambiguous compression. Small shallow corner compression may be Level 1 if structure and seal remain intact.",
+        "surface_damage": "Level 1 for minor scuffs, print variation, or shallow scratches. Level 2 for prominent cosmetic damage or unreadable required information. Level 3 for tears, punctures, failed seams, or contamination exposure.",
+        "broken": "Level 3 for a tear or break through the food barrier or closure; otherwise Level 2 if barrier integrity is uncertain."
+      }
+    },
+    "food_package": {
+      "product_scope": "Flexible food packs, pouches, wrappers, and bags, including all heat seals and folds.",
+      "defect_rules": {
+        "broken": "Level 3 for a puncture, through-tear, open package, or failed heat seal that exposes or can release contents. Level 2 for a possible breach that cannot be confirmed visually.",
+        "surface_anomaly": "Level 1 for harmless print, color, or shallow surface variation. Level 2 for broad abrasion, ambiguous creasing, or possible barrier damage. Level 3 for a puncture, leakage, contaminated opening, or damaged seam.",
+        "deformation": "Level 2 for a severe-looking fold or compression with unclear barrier integrity. Level 3 if it opens or damages the seal or package wall.",
+        "leakage": "Level 3 for any confirmed leakage."
+      }
+    }
+  }
+}

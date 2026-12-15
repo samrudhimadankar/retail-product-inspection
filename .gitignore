@@ -1,8 +1,8 @@
 /dataset/
-/weights/
-/results/
-/.venv/
+/artifacts/
+/.venv*/
 __pycache__/
 *.pt
 *.pth
+*.safetensors
 .env
